@@ -46,12 +46,12 @@
     <h2>1. Google Drive Data Accessed &amp; Purpose</h2>
     <p>
       DriveGallery connects directly from your Android device to Google Drive APIs using Google OAuth 2.0 with PKCE
-      and requests the read-only scope:
-      <code>https://www.googleapis.com/auth/drive.readonly</code>.
+      and requests the Google Drive scope:
+      <code>https://www.googleapis.com/auth/drive</code>.
     </p>
     <ul>
-      <li><strong>Why this scope is needed:</strong> To list your Google Drive folders, retrieve photo/video thumbnails and media metadata, display photos in the built-in viewer, stream videos in the built-in player, and let you explicitly save or share items you select.</li>
-      <li><strong>Read-only guarantee:</strong> DriveGallery does not request write/delete access and cannot modify, rename, or delete files in your Google Drive.</li>
+      <li><strong>Why this scope is needed:</strong> To list your Google Drive folders, retrieve photo/video thumbnails and media metadata, display photos in the built-in viewer, stream videos in the built-in player, let you save or share items you select, and move files between your Drive folders when you explicitly choose &ldquo;Move to Folder&rdquo;.</li>
+      <li><strong>Zero deletion or content edits:</strong> DriveGallery never deletes, overwrites, or alters the contents of your files or folders. Actions occur only when explicitly triggered by you on your device.</li>
     </ul>
 
     <h2>2. On-Device Storage &amp; Zero Backend Servers</h2>
