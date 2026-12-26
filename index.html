@@ -3,61 +3,142 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
   <title>AP Core Labs — Official Apps &amp; Support</title>
+  <meta name="description" content="AP Core Labs builds fast, privacy-first Android apps including DriveGallery for Google Drive and DualBoost Downloader." />
+  <link rel="icon" type="image/png" href="./drivegallery/assets/favicon.png" />
   <style>
+    :root {
+      --bg: #080b14;
+      --glow: rgba(99, 102, 241, 0.20);
+      --surface: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f3f5fc;
+      --muted: #9aa6be;
+      --accent: #818cf8;
+      --accent-solid: #6366f1;
+      --teal: #38bdf8;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f7fb;
+        --glow: rgba(99, 102, 241, 0.13);
+        --surface: rgba(255, 255, 255, 0.90);
+        --border: rgba(15, 23, 42, 0.10);
+        --text: #0f172a;
+        --muted: #52607a;
+        --accent: #4f46e5;
+        --accent-solid: #4f46e5;
+        --teal: #0284c7;
+      }
+    }
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0b111c;
-      color: #e9f0fb;
-      line-height: 1.65;
       margin: 0;
-      padding: 32px 18px;
+      padding: 40px 18px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(820px 440px at 14% 4%, var(--glow), transparent 62%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
     }
     main {
-      max-width: 720px;
-      margin: 0 auto;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 18px;
-      padding: 28px 24px;
+      max-inline-size: 860px;
+      margin-inline: auto;
     }
-    h1 { margin-top: 0; font-size: 1.75rem; color: #ffffff; }
-    h2 { margin-top: 1.5rem; font-size: 1.15rem; color: #5cc8ff; }
-    a { color: #5cc8ff; text-decoration: none; font-weight: 600; }
+    h1 { margin: 0 0 6px; font-size: clamp(1.9rem, 4vw, 2.5rem); letter-spacing: -0.03em; }
+    h2 { margin: 0 0 8px; font-size: 1.28rem; letter-spacing: -0.015em; }
+    a { color: var(--accent); text-decoration: none; font-weight: 700; }
     a:hover { text-decoration: underline; }
-    .card {
-      margin-top: 14px;
-      padding: 16px;
-      border-radius: 14px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+    .meta { color: var(--muted); margin: 0 0 28px; font-size: 0.98rem; }
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
     }
-    .meta { color: #9fb0c7; font-size: 0.92rem; }
+    .app-banner img {
+      display: block;
+      inline-size: 100%;
+      aspect-ratio: 1024 / 500;
+      object-fit: cover;
+    }
+    .app-body { padding: 22px 24px; }
+    .app-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .app-head img { inline-size: 44px; block-size: 44px; border-radius: 12px; }
+    .app-body p { margin: 0 0 14px; color: var(--muted); }
+    .links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 0.93rem; }
+    .cta {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--accent-solid);
+      color: #fff !important;
+      font-weight: 700;
+    }
+    .cta:hover { text-decoration: none; opacity: 0.92; }
+    footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
   <main>
     <h1>AP Core Labs</h1>
-    <p class="meta">Android Utility &amp; Productivity Apps &bull; Developer: Aman Panjwani</p>
+    <p class="meta">Fast, privacy-first Android apps &bull; Developer: Aman Panjwani</p>
 
-    <div class="card">
-      <h2 style="margin-top:0;">DriveGallery</h2>
-      <p>Fast Liquid Glass Photo &amp; Video Gallery for Google Drive with direct Google OAuth 2.0 access (browse &amp; organize folders), multi-thread thumbnail caching, EXIF viewer, live photo filters, and HD video playback.</p>
-      <p>
-        <a href="./drivegallery/">App Home &rarr;</a>
-        &nbsp;&bull;&nbsp;
-        <a href="./drivegallery/privacy-policy.html">Privacy Policy &rarr;</a>
-      </p>
-    </div>
+    <article class="app-card">
+      <div class="app-banner">
+        <a href="./drivegallery/">
+          <img src="./drivegallery/assets/feature.webp" alt="DriveGallery for Google Drive" width="1024" height="500" />
+        </a>
+      </div>
+      <div class="app-body">
+        <div class="app-head">
+          <img src="./drivegallery/assets/logo.webp" alt="DriveGallery icon" width="44" height="44" />
+          <div>
+            <h2 style="margin:0;">DriveGallery</h2>
+            <span style="font-size:0.82rem; color:var(--muted); font-weight:600;">v1.0.16 &bull; Google Drive Photo &amp; Video Gallery</span>
+          </div>
+        </div>
+        <p>
+          Modern native Android gallery for Google Drive with Pinterest Bento grids, YouTube-style HD video streaming,
+          pinch Fit/Fill controls, instant preloaded Slideshow, offline folders, 30-day Trash Bin, PIN Lock,
+          and System / Light / Dark live themes &mdash; all with zero backend servers.
+        </p>
+        <div class="links">
+          <a class="cta" href="./drivegallery/">Explore DriveGallery &rarr;</a>
+          <a href="./drivegallery/privacy-policy.html">Privacy Policy</a>
+          <a href="./drivegallery/terms.html">Terms</a>
+        </div>
+      </div>
+    </article>
 
-    <div class="card">
-      <h2 style="margin-top:0;">DualBoost Downloader</h2>
-      <p>Fast multi-network download manager (Wi-Fi + Mobile Data combiner) with an inbuilt AdGuard-protected browser.</p>
-      <p><a href="./privacy-policy.html">Read Privacy Policy &rarr;</a></p>
-    </div>
+    <article class="app-card">
+      <div class="app-body">
+        <h2>DualBoost Downloader</h2>
+        <p>Fast multi-network download manager (Wi-Fi + Mobile Data combiner) with an inbuilt AdGuard-protected browser.</p>
+        <div class="links">
+          <a href="./privacy-policy.html">Read Privacy Policy &rarr;</a>
+        </div>
+      </div>
+    </article>
 
-    <h2>Support &amp; Contact</h2>
-    <p>Email: <a href="mailto:apcore.labs@gmail.com">apcore.labs@gmail.com</a></p>
+    <footer>
+      Support &amp; Contact: <a href="mailto:apcore.labs@gmail.com">apcore.labs@gmail.com</a> &bull; &copy; 2026 AP Core Labs
+    </footer>
   </main>
 </body>
 </html>

@@ -3,103 +3,804 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DriveGallery — Liquid Glass Gallery for Google Drive | AP Core Labs</title>
+  <meta name="color-scheme" content="dark light" />
+  <title>DriveGallery — Fast Modern Gallery for Google Drive | AP Core Labs</title>
+  <meta name="description" content="Turn your Google Drive into a fast, modern photo and video gallery on Android. Smart Bento grids, HD video player with gesture controls, instant slideshow, offline folders, PIN lock, and zero backend servers." />
+  <meta property="og:title" content="DriveGallery — Modern Photo & Video Gallery for Google Drive" />
+  <meta property="og:description" content="Fast native Android gallery for Google Drive with HD video streaming, pinch Fit/Fill, live filters, offline folders, PIN lock, and System/Light/Dark themes." />
+  <meta property="og:image" content="https://apcorelabs.github.io/drivegallery/assets/feature.webp" />
+  <meta property="og:url" content="https://apcorelabs.github.io/drivegallery/" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <style>
+    :root {
+      --bg: #080b14;
+      --bg-glow-1: rgba(99, 102, 241, 0.22);
+      --bg-glow-2: rgba(56, 189, 248, 0.14);
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-strong: rgba(18, 22, 36, 0.86);
+      --surface-elev: rgba(255, 255, 255, 0.07);
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(129, 140, 248, 0.36);
+      --text: #f3f5fc;
+      --muted: #9aa6be;
+      --accent: #818cf8;
+      --accent-solid: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --teal: #38bdf8;
+      --shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+      --card-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --bg: #f6f7fb;
+        --bg-glow-1: rgba(99, 102, 241, 0.14);
+        --bg-glow-2: rgba(14, 165, 233, 0.11);
+        --surface: rgba(255, 255, 255, 0.86);
+        --surface-strong: rgba(255, 255, 255, 0.94);
+        --surface-elev: #eef1f7;
+        --border: rgba(15, 23, 42, 0.09);
+        --border-strong: rgba(79, 70, 229, 0.30);
+        --text: #0f172a;
+        --muted: #52607a;
+        --accent: #4f46e5;
+        --accent-solid: #4f46e5;
+        --accent-hover: #4338ca;
+        --accent-soft: rgba(79, 70, 229, 0.10);
+        --teal: #0284c7;
+        --shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+        --card-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      }
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f6f7fb;
+      --bg-glow-1: rgba(99, 102, 241, 0.14);
+      --bg-glow-2: rgba(14, 165, 233, 0.11);
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-strong: rgba(255, 255, 255, 0.94);
+      --surface-elev: #eef1f7;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(79, 70, 229, 0.30);
+      --text: #0f172a;
+      --muted: #52607a;
+      --accent: #4f46e5;
+      --accent-solid: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: rgba(79, 70, 229, 0.10);
+      --teal: #0284c7;
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+      --card-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at 15% 10%, #102a49 0%, #070c17 55%, #050811 100%);
-      color: #f1f5f9;
-      line-height: 1.65;
       margin: 0;
-      padding: 32px 18px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(900px 520px at 12% 4%, var(--bg-glow-1), transparent 62%),
+        radial-gradient(760px 460px at 90% 10%, var(--bg-glow-2), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    main {
-      max-width: 760px;
-      margin: 0 auto;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 20px;
-      padding: 30px 26px;
-    }
-    h1 { margin: 0 0 6px 0; font-size: 1.9rem; color: #ffffff; }
-    h2 { margin-top: 1.5rem; font-size: 1.15rem; color: #38bdf8; }
-    a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+
+    a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .badge {
-      display: inline-block;
-      padding: 4px 12px;
+    img { display: block; max-inline-size: 100%; }
+
+    .container {
+      inline-size: min(1140px, 100% - 32px);
+      margin-inline: auto;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      margin-block: 14px 0;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #7dd3fc;
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--card-shadow);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img {
+      inline-size: 32px;
+      block-size: 32px;
+      border-radius: 9px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .nav-links a { color: var(--muted); transition: color 180ms var(--ease-out); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .theme-seg {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface-elev);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .theme-seg button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 180ms var(--ease-out), color 180ms var(--ease-out), transform 140ms var(--ease-out);
+    }
+    .theme-seg button:active { transform: scale(0.95); }
+    .theme-seg button[aria-pressed="true"] {
+      background: var(--accent-solid);
+      color: #fff;
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: 44px 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 36px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-block: 30px 24px; gap: 30px; }
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+    .hero h1 span {
+      background: linear-gradient(120deg, var(--accent-solid), var(--teal));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p.lead {
+      margin: 0 0 24px;
+      font-size: 1.06rem;
+      color: var(--muted);
+      max-inline-size: 52ch;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 160ms var(--ease-out), background 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent-solid);
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(99, 102, 241, 0.34);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--muted);
       font-size: 0.85rem;
       font-weight: 600;
+    }
+
+    /* 3-Phone Hero Showcase */
+    .hero-visual {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      align-items: center;
+    }
+    .hero-shot {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      cursor: zoom-in;
+      transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out);
+    }
+    .hero-shot img {
+      inline-size: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+    }
+    .hero-shot:nth-child(2) { transform: translateY(-14px) scale(1.04); z-index: 2; }
+    .hero-shot:hover { transform: translateY(-18px) scale(1.06); }
+    @media (max-width: 520px) {
+      .hero-visual { gap: 8px; }
+      .hero-shot { border-radius: 14px; }
+      .hero-shot:nth-child(2) { transform: translateY(-8px) scale(1.03); }
+    }
+
+    /* Section chrome */
+    section { padding-block: 36px; }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      letter-spacing: -0.025em;
+    }
+    .sec-head p { margin: 4px 0 0; color: var(--muted); max-inline-size: 56ch; }
+
+    /* Screenshot Strip */
+    .shot-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 600px) {
+      .shot-strip {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 12px;
+        padding-bottom: 10px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .shot-card { flex: 0 0 72%; scroll-snap-align: start; }
+    }
+    .shot-card {
+      margin: 0;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
+      cursor: zoom-in;
+      transition: transform 220ms var(--ease-out), border-color 200ms var(--ease-out);
+    }
+    .shot-card:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+    .shot-card img {
+      inline-size: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+    }
+    .shot-card figcaption {
+      padding: 11px 14px 13px;
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .shot-card figcaption span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Bento Features */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 900px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .bento { grid-template-columns: 1fr; } }
+    .card {
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
+      transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out);
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .card.wide { grid-column: span 2; }
+    @media (max-width: 600px) { .card.wide { grid-column: auto; } }
+    .icon-badge {
+      inline-size: 40px;
+      block-size: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
       margin-bottom: 14px;
     }
-    .grid {
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; letter-spacing: -0.015em; }
+    .card p { margin: 0; font-size: 0.93rem; color: var(--muted); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-elev);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* What's New Banner */
+    .release-box {
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--accent-soft), rgba(56, 189, 248, 0.08));
+      border: 1px solid var(--border-strong);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 780px) { .release-box { grid-template-columns: 1fr; } }
+    .release-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+    .release-list li { margin-bottom: 6px; }
+    .feature-img {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
+    }
+    .feature-img img { inline-size: 100%; aspect-ratio: 1024 / 500; object-fit: cover; }
+
+    /* Privacy / Data Card */
+    .privacy-panel {
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .privacy-panel code {
+      background: var(--surface-elev);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.85em;
+      word-break: break-word;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      padding-block: 26px 46px;
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       gap: 12px;
-      margin-top: 14px;
     }
-    .card {
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.10);
+
+    /* Native Lightbox Dialog */
+    dialog.lightbox {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      max-inline-size: min(92vw, 480px);
+      max-block-size: 92dvh;
+      overflow: visible;
     }
-    .card strong { color: #ffffff; display: block; margin-bottom: 4px; }
-    .meta { color: #94a3b8; font-size: 0.92rem; }
+    dialog.lightbox::backdrop {
+      background: rgba(5, 8, 16, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .lb-frame {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #0b101d;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+    }
+    .lb-frame img { inline-size: 100%; max-block-size: 78dvh; object-fit: contain; }
+    .lb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      color: #f1f5f9;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .lb-btn {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.10);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lb-controls { display: flex; gap: 6px; }
   </style>
 </head>
 <body>
-  <main>
-    <div class="badge">AP Core Labs &bull; Android App (com.apcorelabs.drivegallery)</div>
-    <h1>DriveGallery</h1>
-    <p class="meta">Liquid Glass Photo &amp; Video Gallery for Google Drive &bull; Developed by AP Core Labs (Aman Panjwani)</p>
+  <div class="container">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./">
+          <img src="./assets/logo.webp" alt="DriveGallery icon" width="32" height="32" />
+          <span>DriveGallery</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#screenshots">Screenshots</a>
+          <a href="#features">Features</a>
+          <a href="#whats-new">What&rsquo;s New</a>
+          <a href="#privacy">Privacy</a>
+        </nav>
+        <div class="theme-seg" role="group" aria-label="Theme switcher">
+          <button type="button" data-theme-btn="system" aria-pressed="true">System</button>
+          <button type="button" data-theme-btn="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-btn="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+    </header>
 
-    <p>
-      <strong>DriveGallery</strong> lets you browse your Google Drive photos, videos, and media folders in a fast,
-      clean, gallery-first interface right on Android. Empty non-media folders are automatically filtered out so
-      only albums containing photos or videos appear.
-    </p>
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div>
+          <div class="pill">Android App &bull; v1.0.16 &bull; AP Core Labs</div>
+          <h1>Your Google Drive, <span>Finally Feels Like a Gallery.</span></h1>
+          <p class="lead">
+            Browse your Google Drive photos, videos, and nested folders in a fast, modern native gallery.
+            Zero clutter, instant HD streaming, smart Bento layouts, offline folders, and 100% on-device privacy.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://play.google.com/apps/testing/com.apcorelabs.drivegallery" target="_blank" rel="noopener">
+              Join Closed Testing &rarr;
+            </a>
+            <a class="btn btn-secondary" href="#screenshots">See App Screenshots</a>
+          </div>
+          <div class="trust-row">
+            <span>&#10003; Direct OAuth 2.0</span>
+            <span>&#10003; Zero Backend Servers</span>
+            <span>&#10003; System / Light / Dark</span>
+          </div>
+        </div>
 
-    <h2>Key Features</h2>
-    <div class="grid">
-      <div class="card">
-        <strong>Direct Google Drive Access</strong>
-        Connects directly via Google OAuth 2.0 (<code>https://www.googleapis.com/auth/drive</code>) with PKCE to browse media, move files between folders, and manage DriveGallery&rsquo;s 30-day Trash Bin (restore anytime, manual permanent delete, or 30-day auto-cleanup). DriveGallery never alters file contents or performs actions without your request.
-      </div>
-      <div class="card">
-        <strong>Smart Media Gallery</strong>
-        Multi-threaded thumbnail caching, quick filters (Folders, Photos, Videos, Favorites, Recents, Memories), and multi-account switching.
-      </div>
-      <div class="card">
-        <strong>Full Photo &amp; EXIF Viewer</strong>
-        Pinch/double-tap zoom, live color filters, side-by-side compare, wallpaper setter, slideshow mode, and camera EXIF details.
-      </div>
-      <div class="card">
-        <strong>Built-In HD Video Player</strong>
-        Stream Google Drive videos with auto-resume, 0.5x–2x playback speed, loop mode, brightness/volume swipe gestures, and offline save.
+        <div class="hero-visual" aria-label="DriveGallery app previews">
+          <div class="hero-shot" data-shot-index="0" role="button" tabindex="0" aria-label="Preview My Drive Home Dark">
+            <img src="./assets/01_home_dark.webp" alt="DriveGallery Home Screen in Dark Mode" width="720" height="1280" fetchpriority="high" />
+          </div>
+          <div class="hero-shot" data-shot-index="1" role="button" tabindex="0" aria-label="Preview Bento Photo Grid Light">
+            <img src="./assets/02_bento_grid_light.webp" alt="DriveGallery Pinterest Bento Photo Grid in Light Mode" width="720" height="1280" fetchpriority="high" />
+          </div>
+          <div class="hero-shot" data-shot-index="4" role="button" tabindex="0" aria-label="Preview HD Video Player Light">
+            <img src="./assets/05_video_player_light.webp" alt="DriveGallery Built-in HD Video Player" width="720" height="1280" fetchpriority="high" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Screenshots Gallery -->
+      <section id="screenshots">
+        <div class="sec-head">
+          <div>
+            <h2>Real App Screenshots</h2>
+            <p>Tap any screenshot to zoom in full size. Built for both phones and tablets with adaptive scaling.</p>
+          </div>
+        </div>
+
+        <div class="shot-strip">
+          <figure class="shot-card" data-shot-index="0" tabindex="0">
+            <img src="./assets/01_home_dark.webp" alt="My Drive Home Dark" width="720" height="1280" loading="lazy" decoding="async" />
+            <figcaption>My Drive &amp; Shared <span>Smart nested albums in Dark Mode</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-shot-index="1" tabindex="0">
+            <img src="./assets/02_bento_grid_light.webp" alt="Bento Photo Grid Light" width="720" height="1280" loading="lazy" decoding="async" />
+            <figcaption>Pinterest Bento Grid <span>Magazine-style 1+2 asymmetric layout</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-shot-index="2" tabindex="0">
+            <img src="./assets/03_menu_light_dark.webp" alt="Menu Light and Dark Mode" width="720" height="1280" loading="lazy" decoding="async" />
+            <figcaption>Quick Menu &amp; Themes <span>System, Light &amp; Dark live switching</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-shot-index="3" tabindex="0">
+            <img src="./assets/04_photo_viewer_dark.webp" alt="Full-Res Photo Viewer" width="720" height="1280" loading="lazy" decoding="async" />
+            <figcaption>Photo Viewer &amp; Filters <span>Pinch Fit/Fill, EXIF, compare &amp; share</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-shot-index="4" tabindex="0">
+            <img src="./assets/05_video_player_light.webp" alt="HD Video Player" width="720" height="1280" loading="lazy" decoding="async" />
+            <figcaption>HD Video Player <span>Speed, Loop, PiP &amp; gesture controls</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-shot-index="5" tabindex="0">
+            <img src="./assets/06_grid_customize_light.webp" alt="Grid Customizer" width="720" height="1280" loading="lazy" decoding="async" />
+            <figcaption>Grid Customizer <span>2&ndash;5 columns, card styles &amp; captions</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-shot-index="6" tabindex="0">
+            <img src="./assets/07_offline_folders_dark.webp" alt="Offline Folders" width="720" height="1280" loading="lazy" decoding="async" />
+            <figcaption>Offline Folders <span>Wi-Fi auto-sync in original full quality</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-shot-index="7" tabindex="0">
+            <img src="./assets/08_pin_lock_dark.webp" alt="PIN Lock Security" width="720" height="1280" loading="lazy" decoding="async" />
+            <figcaption>PIN &amp; Biometric Lock <span>Keep your private albums protected</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="features">
+        <div class="sec-head">
+          <div>
+            <h2>Designed for Speed, Built for Everyday Use</h2>
+            <p>Everything you expect from a flagship gallery app &mdash; wired directly to your Google Drive.</p>
+          </div>
+        </div>
+
+        <div class="bento">
+          <article class="card wide">
+            <div class="icon-badge">&#127916;</div>
+            <h3>Modern HD Video Player</h3>
+            <p>
+              Stream Drive videos smoothly with YouTube-style transparent frosted center controls (Prev, &plusmn;10s,
+              Play/Pause, Next) and a clean bottom dock housing Mute, 0.5&times;&ndash;2&times; Speed, Loop, Rotate, and Lock.
+              Two-finger pinch toggles Fit &harr; Fill, swipe for brightness &amp; volume, double-tap to seek, hold for 2&times; boost,
+              and lock safely with an MX Player-style side lock button.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Pinch Fit / Fill</span>
+              <span class="tag">0.5&times;&ndash;2&times; Speed</span>
+              <span class="tag">Loop</span>
+              <span class="tag">PiP Mode</span>
+              <span class="tag">Auto-Resume</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge">&#128444;</div>
+            <h3>Full-Res Photo Viewer &amp; Slideshow</h3>
+            <p>
+              Crisp pinch zoom with quick Fit &harr; Fill snap, live color filters, side-by-side compare, rotate, EXIF viewer,
+              wallpaper setter, and a preloaded zero-buffer Slideshow with smooth horizontal Slide transitions.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge">&#128193;</div>
+            <h3>Smart Folders &amp; Bento Grids</h3>
+            <p>
+              Switch between Pinterest Bento and Uniform Square (2&ndash;5 columns). Browse nested My Drive and Shared folders
+              fast with multi-threaded caching, auto-hidden empty folders, and long-press peek menus.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge">&#127763;</div>
+            <h3>System, Light &amp; Dark Themes</h3>
+            <p>
+              Follows your phone&rsquo;s System Default theme automatically with instant live switching between System, Light,
+              and Dark modes &mdash; plus auto-adaptive sizing for phones and tablets.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge">&#128274;</div>
+            <h3>Offline Folders, Trash &amp; PIN Lock</h3>
+            <p>
+              Save folders offline over Wi-Fi in original quality, recover items from the 30-day Trash Bin, and secure
+              signed-in accounts with optional PIN &amp; biometric App Lock.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- What's New -->
+      <section id="whats-new">
+        <div class="release-box">
+          <div class="feature-img">
+            <img src="./assets/feature.webp" alt="DriveGallery feature banner" width="1024" height="500" loading="lazy" decoding="async" />
+          </div>
+          <div>
+            <div class="pill" style="margin-bottom:10px;">What&rsquo;s New &bull; v1.0.16</div>
+            <h2 style="margin:0 0 10px; font-size:1.45rem; letter-spacing:-0.02em;">Refined Controls, Smoother Motion &amp; System Theme</h2>
+            <ul class="release-list">
+              <li><strong>YouTube-style Video Controls:</strong> Transparent dark frosted center buttons with a clean bottom dock (Mute, Speed, Loop, Rotate, Lock).</li>
+              <li><strong>MX Player-style Side Lock:</strong> Minimal edge padlock icon &mdash; zero overlapping center text while watching.</li>
+              <li><strong>Two-Finger Fit &harr; Fill:</strong> Spread or pinch in both Video Player and Photo Viewer to toggle Fit &amp; Fill cleanly.</li>
+              <li><strong>System Default Theme:</strong> Automatic live switching across System, Light, and Dark modes.</li>
+              <li><strong>Instant Slideshow &amp; Polish:</strong> Parallel lookahead preloading, adaptive phone/tablet sizing, and crisp press-spring animations.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy & OAuth -->
+      <section id="privacy">
+        <div class="privacy-panel">
+          <h2 style="margin:0 0 10px; font-size:1.35rem;">Google Drive Data &amp; Privacy</h2>
+          <p style="margin:0 0 12px; color:var(--muted);">
+            DriveGallery connects directly from your Android device to Google Drive using Google OAuth 2.0 with PKCE
+            (<code>https://www.googleapis.com/auth/drive</code>) to browse your media, move files between folders when you
+            request it, and manage DriveGallery&rsquo;s user-initiated 30-day Trash Bin (restore anytime, confirmed permanent
+            delete, or 30-day auto-cleanup). DriveGallery never alters file contents or performs actions without your request.
+          </p>
+          <p style="margin:0; color:var(--muted);">
+            All OAuth tokens, favorites, and thumbnail caches remain strictly in private local storage on your device.
+            There are zero developer-owned backend servers, and your Drive media or account data is never uploaded or shared.
+          </p>
+          <div class="footer-links">
+            <a href="./privacy-policy.html">Privacy Policy &rarr;</a>
+            <a href="./terms.html">Terms of Service &rarr;</a>
+            <a href="mailto:apcore.labs@gmail.com">Support: apcore.labs@gmail.com</a>
+            <a href="../">&larr; AP Core Labs</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 AP Core Labs &bull; Aman Panjwani</span>
+      <span>Package: com.apcorelabs.drivegallery &bull; Android 8.0+</span>
+    </footer>
+  </div>
+
+  <!-- Native Lightbox Viewer -->
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot preview">
+    <div class="lb-frame">
+      <img id="lb-img" src="" alt="" />
+      <div class="lb-bar">
+        <span id="lb-caption">Screenshot</span>
+        <div class="lb-controls">
+          <button type="button" class="lb-btn" id="lb-prev" aria-label="Previous screenshot">&larr;</button>
+          <button type="button" class="lb-btn" id="lb-next" aria-label="Next screenshot">&rarr;</button>
+          <button type="button" class="lb-btn" id="lb-close" aria-label="Close preview">&times;</button>
+        </div>
       </div>
     </div>
+  </dialog>
 
-    <h2>Google Drive Data &amp; Privacy</h2>
-    <p>
-      All OAuth tokens, favorite tags, and thumbnail caches are stored strictly locally on your device.
-      DriveGallery operates with zero backend servers and never shares or uploads your Drive media or account data.
-    </p>
-    <p>
-      <a href="./privacy-policy.html">Read the DriveGallery Privacy Policy &rarr;</a>
-      &nbsp;&bull;&nbsp;
-      <a href="./terms.html">Terms of Service &rarr;</a>
-      &nbsp;&bull;&nbsp;
-      <a href="../">Back to AP Core Labs &rarr;</a>
-    </p>
+  <script>
+    (function () {
+      // Theme Switcher (System / Light / Dark)
+      const root = document.documentElement;
+      const buttons = document.querySelectorAll('[data-theme-btn]');
+      function applyTheme(mode) {
+        if (mode === 'light' || mode === 'dark') {
+          root.setAttribute('data-theme', mode);
+        } else {
+          root.removeAttribute('data-theme');
+          mode = 'system';
+        }
+        buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeBtn === mode)));
+        try { localStorage.setItem('dg_site_theme', mode); } catch (_) {}
+      }
+      let saved = 'system';
+      try { saved = localStorage.getItem('dg_site_theme') || 'system'; } catch (_) {}
+      applyTheme(saved);
+      buttons.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themeBtn)));
 
-    <h2>Support &amp; Contact</h2>
-    <p>Developer: AP Core Labs (Aman Panjwani)<br />
-    Email: <a href="mailto:apcore.labs@gmail.com">apcore.labs@gmail.com</a></p>
-  </main>
+      // Lightbox Gallery
+      const shots = [
+        { src: './assets/01_home_dark.webp', cap: '1 / 8 — My Drive & Shared (Dark)' },
+        { src: './assets/02_bento_grid_light.webp', cap: '2 / 8 — Pinterest Bento Grid (Light)' },
+        { src: './assets/03_menu_light_dark.webp', cap: '3 / 8 — Quick Menu & Themes' },
+        { src: './assets/04_photo_viewer_dark.webp', cap: '4 / 8 — Photo Viewer & Live Filters' },
+        { src: './assets/05_video_player_light.webp', cap: '5 / 8 — HD Video Player' },
+        { src: './assets/06_grid_customize_light.webp', cap: '6 / 8 — Grid Customizer' },
+        { src: './assets/07_offline_folders_dark.webp', cap: '7 / 8 — Offline Folders' },
+        { src: './assets/08_pin_lock_dark.webp', cap: '8 / 8 — PIN & Biometric Lock' }
+      ];
+      const dlg = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbCap = document.getElementById('lb-caption');
+      let idx = 0;
+
+      function showShot(i) {
+        idx = (i + shots.length) % shots.length;
+        lbImg.src = shots[idx].src;
+        lbImg.alt = shots[idx].cap;
+        lbCap.textContent = shots[idx].cap;
+        if (!dlg.open) dlg.showModal();
+      }
+
+      document.querySelectorAll('[data-shot-index]').forEach(el => {
+        const open = () => showShot(Number(el.dataset.shotIndex));
+        el.addEventListener('click', open);
+        el.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+        });
+      });
+
+      document.getElementById('lb-prev').addEventListener('click', () => showShot(idx - 1));
+      document.getElementById('lb-next').addEventListener('click', () => showShot(idx + 1));
+      document.getElementById('lb-close').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+      document.addEventListener('keydown', e => {
+        if (!dlg.open) return;
+        if (e.key === 'ArrowLeft') showShot(idx - 1);
+        if (e.key === 'ArrowRight') showShot(idx + 1);
+      });
+    })();
+  </script>
 </body>
 </html>
